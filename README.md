@@ -281,11 +281,11 @@ For each opponent $j$ in the period, with $\mu_j$, $\phi_j$ and score $s_j$ (1 w
 
 $$g(\phi) = \frac{1}{\sqrt{1 + 3\phi^2/\pi^2}} \qquad E(\mu, \mu_j, \phi_j) = \frac{1}{1 + \exp\left(-g(\phi_j)(\mu - \mu_j)\right)}$$
 
-$$v = \left[\sum_j g(\phi_j)^2 \, E_j \, (1 - E_j)\right]^{-1}$$
+$$v = \left[\sum_j g(\phi_j)^2 \  E_j \  (1 - E_j)\right]^{-1}$$
 
 **Step 4. The estimated improvement.**
 
-$$\Delta = v \sum_j g(\phi_j)\,(s_j - E_j)$$
+$$\Delta = v \sum_j g(\phi_j)\ (s_j - E_j)$$
 
 **Step 5. The new volatility.** Let $a = \ln \sigma^2$ and
 
@@ -295,7 +295,7 @@ Find the $x$ where $f(x) = 0$ by the Illinois method:
 
 1. $A = a$. If $\Delta^2 > \phi^2 + v$, then $B = \ln(\Delta^2 - \phi^2 - v)$. Otherwise take $k = 1, 2, \ldots$ until $f(a - k\tau) \ge 0$ and set $B = a - k\tau$.
 2. Let $f_A = f(A)$ and $f_B = f(B)$. While $|B - A| > \varepsilon$:
-   - $C = A + (A - B)\,f_A / (f_B - f_A)$, and $f_C = f(C)$;
+   - $C = A + (A - B)\ f_A / (f_B - f_A)$, and $f_C = f(C)$;
    - if $f_C f_B \le 0$, then $A = B$ and $f_A = f_B$; otherwise $f_A = f_A / 2$;
    - $B = C$ and $f_B = f_C$.
 3. The new volatility is $\sigma' = e^{A/2}$.
@@ -306,13 +306,13 @@ $$\phi^* = \sqrt{\phi^2 + \sigma'^2}$$
 
 **Step 7. The new uncertainty and rating.**
 
-$$\phi' = \frac{1}{\sqrt{1/\phi^{*2} + 1/v}} \qquad \mu' = \mu + \phi'^2 \sum_j g(\phi_j)\,(s_j - E_j)$$
+$$\phi' = \frac{1}{\sqrt{1/\phi^{*2} + 1/v}} \qquad \mu' = \mu + \phi'^2 \sum_j g(\phi_j)\ (s_j - E_j)$$
 
 A player with no games in the period keeps $\mu$ and $\sigma$, and only $\phi' = \sqrt{\phi^2 + \sigma^2}$.
 
 **Step 8. Convert back.**
 
-$$r' = 173.7178\,\mu' + 1500 \qquad RD' = 173.7178\,\phi'$$
+$$r' = 173.7178\ \mu' + 1500 \qquad RD' = 173.7178\ \phi'$$
 
 The expected score that `expectedScore` gives is $E$ from step 3.
 

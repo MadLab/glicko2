@@ -32,11 +32,28 @@ jobs:
           dotnet-version: "8.0.x"
       - name: C#
         run: cd csharp && dotnet run --project test
-      - uses: swift-actions/setup-swift@v2
+
+  swift:
+    runs-on: ubuntu-latest
+    container: swift:6.0
+    steps:
+      - uses: actions/checkout@v4
       - name: Swift
         run: swift run Glicko2Test tests/cases.txt
+
+  kotlin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
       - name: Kotlin
-        run: cd kotlin && kotlinc Glicko2.kt Test.kt -include-runtime -d test.jar && java -jar test.jar
+        run: |
+          command -v kotlinc || sudo snap install kotlin --classic
+          cd kotlin && kotlinc Glicko2.kt Test.kt -include-runtime -d test.jar && java -jar test.jar
+
+  dart:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
       - uses: dart-lang/setup-dart@v1
       - name: Dart
         run: cd dart && dart run test/cases.dart

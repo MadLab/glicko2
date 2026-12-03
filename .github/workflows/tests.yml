@@ -1,0 +1,42 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  all-languages:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: The test cases are up to date
+        run: python3 tools/make_cases.py && git diff --exit-code tests/cases.txt
+      - name: JavaScript
+        run: node js/test.mjs
+      - name: Python
+        run: python3 python/test_glicko2.py
+      - name: PHP
+        run: php php/test.php
+      - name: Go
+        run: cd go && go test ./...
+      - name: Rust
+        run: cd rust && cargo test --quiet
+      - name: Java
+        run: cd java && javac -d out src/com/madlab/glicko2/Glicko2.java test/Glicko2Test.java && java -cp out Glicko2Test
+      - name: Ruby
+        run: ruby ruby/test.rb
+      - name: C
+        run: cd c && cc -std=c99 -Wall -Wextra -o test test.c glicko2.c -lm && ./test
+      - name: TypeScript types
+        run: npx -y -p typescript@5.4.5 tsc --noEmit --strict --module nodenext --moduleResolution nodenext js/types-check.ts
+      - name: Lua
+        run: sudo apt-get install -y -q lua5.4 && cd lua && lua5.4 test.lua
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - name: C#
+        run: cd csharp && dotnet run --project test
+      - uses: swift-actions/setup-swift@v2
+      - name: Swift
+        run: swift run Glicko2Test tests/cases.txt
+      - name: Kotlin
+        run: cd kotlin && kotlinc Glicko2.kt Test.kt -include-runtime -d test.jar && java -jar test.jar
+      - uses: dart-lang/setup-dart@v1
+      - name: Dart
+        run: cd dart && dart run test/cases.dart

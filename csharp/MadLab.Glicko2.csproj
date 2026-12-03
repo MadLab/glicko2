@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <PackageId>MadLab.Glicko2</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>MadLab</Authors>
+    <Description>Glicko-2 ratings, exactly as published by Mark Glickman, in one small file with no dependencies.</Description>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/MadLab/glicko2</RepositoryUrl>
+    <PackageTags>glicko;glicko2;rating;ranking;elo</PackageTags>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="test/**" />
+  </ItemGroup>
+</Project>

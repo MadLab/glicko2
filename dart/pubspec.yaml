@@ -1,0 +1,6 @@
+name: madlab_glicko2
+version: 0.1.0
+description: Glicko-2 ratings, exactly as published by Mark Glickman, in one small file with no dependencies.
+repository: https://github.com/MadLab/glicko2
+environment:
+  sdk: ">=3.0.0 <4.0.0"

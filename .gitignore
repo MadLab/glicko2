@@ -1,0 +1,16 @@
+__pycache__/
+node_modules/
+rust/target/
+rust/Cargo.lock
+java/out/
+c/test
+*.egg-info/
+build/
+dist/
+csharp/bin/
+csharp/obj/
+csharp/test/bin/
+csharp/test/obj/
+.build/
+kotlin/test.jar
+dart/.dart_tool/

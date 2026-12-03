@@ -1,0 +1,12 @@
+[package]
+name = "madlab-glicko2"
+version = "0.1.0"
+edition = "2021"
+description = "Glicko-2 ratings, exactly as published by Mark Glickman, in one small file with no dependencies."
+license = "Apache-2.0"
+repository = "https://github.com/MadLab/glicko2"
+keywords = ["glicko", "glicko2", "rating", "ranking", "elo"]
+
+[lib]
+name = "glicko2"
+path = "src/lib.rs"

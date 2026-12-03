@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "madlab-glicko2"
+version = "0.1.0"
+description = "Glicko-2 ratings, exactly as published by Mark Glickman, in one small file with no dependencies."
+license = "Apache-2.0"
+authors = [{ name = "MadLab" }]
+requires-python = ">=3.8"
+keywords = ["glicko", "glicko-2", "glicko2", "rating", "ranking", "elo"]
+
+[project.urls]
+Homepage = "https://github.com/MadLab/glicko2"
+
+[tool.setuptools]
+py-modules = ["glicko2"]

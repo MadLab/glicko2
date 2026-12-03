@@ -1,0 +1,39 @@
+{
+  "name": "@madlab/glicko2",
+  "version": "0.1.0",
+  "description": "Glicko-2 ratings, exactly as published by Mark Glickman, in one small file with no dependencies. Runs in browsers, Node, Deno, Bun and Cloudflare Workers.",
+  "type": "module",
+  "main": "./js/glicko2.js",
+  "exports": {
+    ".": {
+      "types": "./js/glicko2.d.ts",
+      "default": "./js/glicko2.js"
+    }
+  },
+  "files": [
+    "js/glicko2.js",
+    "js/glicko2.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node js/test.mjs"
+  },
+  "keywords": [
+    "glicko",
+    "glicko-2",
+    "glicko2",
+    "rating",
+    "ranking",
+    "elo",
+    "matchmaking"
+  ],
+  "homepage": "https://github.com/MadLab/glicko2",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MadLab/glicko2.git"
+  },
+  "author": "MadLab (https://madlab.com)",
+  "license": "Apache-2.0",
+  "types": "./js/glicko2.d.ts"
+}

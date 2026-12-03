@@ -1,0 +1,11 @@
+{
+    "name": "madlab/glicko2",
+    "description": "Glicko-2 ratings, exactly as published by Mark Glickman, in one small file with no dependencies.",
+    "type": "library",
+    "keywords": ["glicko", "glicko-2", "glicko2", "rating", "ranking", "elo"],
+    "homepage": "https://github.com/MadLab/glicko2",
+    "license": "Apache-2.0",
+    "authors": [{"name": "MadLab", "homepage": "https://madlab.com"}],
+    "require": {"php": ">=8.0"},
+    "autoload": {"files": ["php/src/Glicko2.php"]}
+}

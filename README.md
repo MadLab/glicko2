@@ -72,8 +72,8 @@ Every language has the same three pieces: a **player** (rating, RD, volatility),
 
 | Language | Install | Or copy |
 |---|---|---|
-| JavaScript, TypeScript | `npm install github:MadLab/glicko2` | [`js/glicko2.js`](js/glicko2.js) and its types, [`js/glicko2.d.ts`](js/glicko2.d.ts) |
-| Python | `pip install "git+https://github.com/MadLab/glicko2#subdirectory=python"` | [`python/glicko2.py`](python/glicko2.py) |
+| JavaScript, TypeScript | `npm install github:MadLab/glicko2#v0.1.0` | [`js/glicko2.js`](js/glicko2.js) and its types, [`js/glicko2.d.ts`](js/glicko2.d.ts) |
+| Python | `pip install "git+https://github.com/MadLab/glicko2@v0.1.0#subdirectory=python"` | [`python/glicko2.py`](python/glicko2.py) |
 | PHP | `composer config repositories.glicko2 vcs https://github.com/MadLab/glicko2`<br>`composer require madlab/glicko2:dev-main` | [`php/src/Glicko2.php`](php/src/Glicko2.php) |
 | Go | `go get github.com/MadLab/glicko2/go` | [`go/glicko2.go`](go/glicko2.go) |
 | Rust | `cargo add madlab-glicko2 --git https://github.com/MadLab/glicko2` | [`rust/src/lib.rs`](rust/src/lib.rs) |
@@ -87,6 +87,8 @@ Every language has the same three pieces: a **player** (rating, RD, volatility),
 | Lua | | [`lua/glicko2.lua`](lua/glicko2.lua) |
 
 Each sample below is Glickman's own example: a 1500 player (RD 200) beats a 1400, then loses to a 1550 and a 1700. The answer in every language is **1464.05, RD 151.52, volatility 0.05999** (the paper shows 1464.06, because it rounds along the way).
+
+Use the [JavaScript and Python benchmark](https://github.com/MadLab/glicko2/blob/main/docs/benchmark.md) to check the worked result and time rating updates in your own environment.
 
 <details open><summary><b>JavaScript</b></summary>
 

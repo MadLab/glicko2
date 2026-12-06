@@ -28,11 +28,12 @@
     "elo",
     "matchmaking"
   ],
-  "homepage": "https://github.com/MadLab/glicko2",
+  "homepage": "https://racingrank.com/glicko2",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/MadLab/glicko2.git"
   },
+  "bugs": { "url": "https://github.com/MadLab/glicko2/issues" },
   "author": "MadLab (https://madlab.com)",
   "license": "Apache-2.0",
   "types": "./js/glicko2.d.ts"

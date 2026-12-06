@@ -1,70 +1,10 @@
-# Glicko-2, in 13 languages
+# Glicko-2 rating system in 13 languages
 
-**Glicko-2 ratings in JavaScript (with TypeScript types), Python, PHP, Go, Rust, Java, Ruby, C, C#, Swift, Kotlin, Dart and Lua. Each is one small file with no dependencies, and every one gives the same answers.** Each is checked against the worked example in [Mark Glickman's paper](http://www.glicko.net/glicko/glicko2.pdf) and the same 51 shared test cases on every push.
+A dependency-free Glicko-2 rating system library for matchmaking, player rankings, and leaderboards. Update a player's rating, rating deviation, and volatility after a rating period, and calculate their expected score against an opponent.
 
----
+Use JavaScript with TypeScript declarations, Python, PHP, Go, Rust, Java, Ruby, C, C#, Swift, Kotlin, Dart, or Lua. Each implementation is checked against [Mark Glickman's worked example](https://www.glicko.net/glicko/glicko2.pdf) and the same 51 test cases.
 
-## 🏁 Run a racing club? Get it its own rankings site: [RacingRank](https://racingrank.com)
-
-### This library is the rating engine behind **[RacingRank](https://racingrank.com)**: rankings, championships, title races and season awards for your club, on a site of its own, with no code.
-
-Paste your results, link your spreadsheet or import from your timing system, and RacingRank builds your club a full site:
-
-- 🏆 a ranking for every class, updated after every race
-- 📈 championship standings with each racer's chances of the title
-- 🥇 season awards: champion, rookie of the year, most improved
-- 👤 a page for every racer, with their history, best results and rivals
-- ⚔️ head-to-head rivalries: who beats whom, and the odds next time
-- 📲 images to share on WhatsApp, Instagram and Facebook after every race
-
-RC cars, karting, car racing, drones, sim racing, running, cycling, rowing: any sport where people race. **Free at yourclub.racingrank.com**, or on your club's own domain.
-
-## 👉 [**Get your club's site at racingrank.com**](https://racingrank.com)
-
----
-
-## 📸 See it running: [RaceRank CR](https://racerankcr.com)
-
-**[RaceRank CR](https://racerankcr.com)** ranks every RC car, sim racing and FPV drone racer in Costa Rica, with races back to 2005, using Glicko-2. *(The screenshots are translated from Spanish.)*
-
-### [Top RC car racers →](https://racerankcr.com/automodelismo/rankings)
-[![The overall RC car ranking on RaceRank CR: Alberto Zumbado, Gilberth Jimenez and Manfred Hauri lead](docs/img/overall-automodelismo.png)](https://racerankcr.com/automodelismo/rankings)
-Leading now: [Alberto Zumbado](https://racerankcr.com/pilotos/alberto-zumbado), [Gilberth Jimenez](https://racerankcr.com/pilotos/gilberth-jimenez) and [Manfred Hauri](https://racerankcr.com/pilotos/manfred-hauri).
-
-### [Top sim racers →](https://racerankcr.com/simracing/rankings)
-[![The overall sim racing ranking on RaceRank CR: Francesco Biasiotto López, Manrique Valverde and Andrés Murillo Song lead](docs/img/overall-simracing.png)](https://racerankcr.com/simracing/rankings)
-Leading now: [Francesco Biasiotto López](https://racerankcr.com/pilotos/francesco-biasiotto-lopez), [Manrique Valverde](https://racerankcr.com/pilotos/manrique-valverde) and [Andrés Murillo Song](https://racerankcr.com/pilotos/andres-murillo-song).
-
-### [Top FPV drone racers →](https://racerankcr.com/fpv-racing/rankings)
-[![The overall FPV drone ranking on RaceRank CR: Robert Gentel, Jose Quiñonez and Daniel Barrientos lead](docs/img/overall-fpv-racing.png)](https://racerankcr.com/fpv-racing/rankings)
-Leading now: [Robert Gentel](https://racerankcr.com/pilotos/robert-gentel), [Jose Quiñonez](https://racerankcr.com/pilotos/jose-quinonez) and [Daniel Barrientos](https://racerankcr.com/pilotos/daniel-barrientos).
-
-### Head-to-head rivalries, with the odds next time
-<p align="center"><img src="docs/img/rivalry.svg" alt="A mockup of a rivalry page with made-up racers: 19 times ahead against 17, and a 61 % to 39 % chance if they raced today" width="760"></p>
-
-### [**Visit RaceRank CR →**](https://racerankcr.com)
-
----
-
-## 🧮 Want the racing maths without the site? [RaceRank](https://github.com/MadLab/RaceRank)
-
-**[RaceRank](https://github.com/MadLab/RaceRank)** turns race results into rankings, championships, title forecasts and season awards, with every rule a setting. Open source, built on this library. **[Try it in your browser →](https://madlab.github.io/RaceRank/)**
-
----
-
-## Glicko-2 in plain words
-
-Every player has three numbers:
-
-- **Rating:** how good they are. Everyone starts at 1500.
-- **RD (rating deviation):** how sure we are of the rating. It starts at 350, shrinks as they play, and grows again when they stop.
-- **Volatility:** how much their level jumps around. It starts at 0.06.
-
-After a period of games, each player's numbers are updated together. Beating a strong player counts for more than beating a weak one, and a result against someone whose rating is unsure counts for less. Unlike Elo, a newcomer's rating moves fast and a veteran's moves slowly, because the system knows how sure it is of each.
-
-<p align="center"><img src="docs/img/newcomer.svg" alt="A newcomer's rating over 30 weeks: it jumps at first, then settles near 1870 as the range of likely values narrows" width="760"></p>
-<p align="center"><img src="docs/img/win-chance.svg" alt="The chance of winning by rating gap: an S-shaped curve, flatter when the opponent's rating is unsure" width="760"></p>
-<p align="center"><img src="docs/img/time-away.svg" alt="RD growing over two years without games, faster for higher volatility" width="760"></p>
+[Install and run an example](#use-it) · [Reproduce the JavaScript and Python benchmark](docs/benchmark.md) · [See Glicko-2 in a live racing leaderboard](https://racerankcr.com/)
 
 ## Use it
 
@@ -267,6 +207,20 @@ local after = glicko2.rate(P(1500, 200), {
 
 ---
 
+## Glicko-2 in plain words
+
+Every player has three numbers:
+
+- **Rating:** how good they are. Everyone starts at 1500.
+- **RD (rating deviation):** how sure we are of the rating. It starts at 350, shrinks as they play, and grows again when they stop.
+- **Volatility:** how much their level jumps around. It starts at 0.06.
+
+After a period of games, each player's numbers are updated together. Beating a strong player counts for more than beating a weak one, and a result against someone whose rating is unsure counts for less. Unlike Elo, a newcomer's rating moves fast and a veteran's moves slowly, because the system knows how sure it is of each.
+
+<p align="center"><img src="docs/img/newcomer.svg" alt="A newcomer's rating over 30 weeks: it jumps at first, then settles near 1870 as the range of likely values narrows" width="760"></p>
+<p align="center"><img src="docs/img/win-chance.svg" alt="The chance of winning by rating gap: an S-shaped curve, flatter when the opponent's rating is unsure" width="760"></p>
+<p align="center"><img src="docs/img/time-away.svg" alt="RD growing over two years without games, faster for higher volatility" width="760"></p>
+
 ## The maths in full
 
 This is the method exactly as published in Glickman's [*Example of the Glicko-2 system*](http://www.glicko.net/glicko/glicko2.pdf), which every file here follows step by step.
@@ -348,6 +302,52 @@ swift run Glicko2Test tests/cases.txt
 ```
 
 The charts are drawn from the JavaScript version: `node tools/make_charts.mjs`.
+
+## 🏁 Run a racing club? Get it its own rankings site: [RacingRank](https://racingrank.com)
+
+### This library is the rating engine behind **[RacingRank](https://racingrank.com)**: rankings, championships, title races and season awards for your club, on a site of its own, with no code.
+
+Paste your results, link your spreadsheet or import from your timing system, and RacingRank builds your club a full site:
+
+- 🏆 a ranking for every class, updated after every race
+- 📈 championship standings with each racer's chances of the title
+- 🥇 season awards: champion, rookie of the year, most improved
+- 👤 a page for every racer, with their history, best results and rivals
+- ⚔️ head-to-head rivalries: who beats whom, and the odds next time
+- 📲 images to share on WhatsApp, Instagram and Facebook after every race
+
+RC cars, karting, car racing, drones, sim racing, running, cycling, rowing: any sport where people race. **Free at yourclub.racingrank.com**, or on your club's own domain.
+
+## 👉 [**Get your club's site at racingrank.com**](https://racingrank.com)
+
+---
+
+## 📸 See it running: [RaceRank CR](https://racerankcr.com)
+
+**[RaceRank CR](https://racerankcr.com)** ranks every RC car, sim racing and FPV drone racer in Costa Rica, with races back to 2005, using Glicko-2. *(The screenshots are translated from Spanish.)*
+
+### [Top RC car racers →](https://racerankcr.com/automodelismo/rankings)
+[![The overall RC car ranking on RaceRank CR: Alberto Zumbado, Gilberth Jimenez and Manfred Hauri lead](docs/img/overall-automodelismo.png)](https://racerankcr.com/automodelismo/rankings)
+Leading now: [Alberto Zumbado](https://racerankcr.com/pilotos/alberto-zumbado), [Gilberth Jimenez](https://racerankcr.com/pilotos/gilberth-jimenez) and [Manfred Hauri](https://racerankcr.com/pilotos/manfred-hauri).
+
+### [Top sim racers →](https://racerankcr.com/simracing/rankings)
+[![The overall sim racing ranking on RaceRank CR: Francesco Biasiotto López, Manrique Valverde and Andrés Murillo Song lead](docs/img/overall-simracing.png)](https://racerankcr.com/simracing/rankings)
+Leading now: [Francesco Biasiotto López](https://racerankcr.com/pilotos/francesco-biasiotto-lopez), [Manrique Valverde](https://racerankcr.com/pilotos/manrique-valverde) and [Andrés Murillo Song](https://racerankcr.com/pilotos/andres-murillo-song).
+
+### [Top FPV drone racers →](https://racerankcr.com/fpv-racing/rankings)
+[![The overall FPV drone ranking on RaceRank CR: Robert Gentel, Jose Quiñonez and Daniel Barrientos lead](docs/img/overall-fpv-racing.png)](https://racerankcr.com/fpv-racing/rankings)
+Leading now: [Robert Gentel](https://racerankcr.com/pilotos/robert-gentel), [Jose Quiñonez](https://racerankcr.com/pilotos/jose-quinonez) and [Daniel Barrientos](https://racerankcr.com/pilotos/daniel-barrientos).
+
+### Head-to-head rivalries, with the odds next time
+<p align="center"><img src="docs/img/rivalry.svg" alt="A mockup of a rivalry page with made-up racers: 19 times ahead against 17, and a 61 % to 39 % chance if they raced today" width="760"></p>
+
+### [**Visit RaceRank CR →**](https://racerankcr.com)
+
+---
+
+## 🧮 Want the racing maths without the site? [RaceRank](https://github.com/MadLab/RaceRank)
+
+**[RaceRank](https://github.com/MadLab/RaceRank)** turns race results into rankings, championships, title forecasts and season awards, with every rule a setting. Open source, built on this library. **[Try it in your browser →](https://madlab.github.io/RaceRank/)**
 
 ## Licence
 

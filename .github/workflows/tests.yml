@@ -8,7 +8,7 @@ jobs:
       - name: The test cases are up to date
         run: python3 tools/make_cases.py && git diff --exit-code tests/cases.txt
       - name: JavaScript
-        run: node js/test.mjs
+        run: npm test
       - name: Python
         run: python3 python/test_glicko2.py
       - name: PHP

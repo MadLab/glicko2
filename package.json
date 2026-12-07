@@ -1,26 +1,33 @@
 {
   "name": "@madlab/glicko2",
-  "version": "0.1.0",
-  "description": "Glicko-2 ratings, exactly as published by Mark Glickman, in one small file with no dependencies. Runs in browsers, Node, Deno, Bun and Cloudflare Workers.",
+  "version": "0.2.0",
+  "description": "Dependency-free JavaScript implementations of Mark Glickman's Glicko-2 and original Glicko rating systems.",
   "type": "module",
   "main": "./js/glicko2.js",
   "exports": {
     ".": {
       "types": "./js/glicko2.d.ts",
       "default": "./js/glicko2.js"
+    },
+    "./glicko1": {
+      "types": "./js/glicko1.d.ts",
+      "default": "./js/glicko1.js"
     }
   },
   "files": [
     "js/glicko2.js",
     "js/glicko2.d.ts",
+    "js/glicko1.js",
+    "js/glicko1.d.ts",
     "README.md",
     "LICENSE"
   ],
   "scripts": {
-    "test": "node js/test.mjs"
+    "test": "node js/test.mjs && node --test js/glicko1.test.mjs"
   },
   "keywords": [
     "glicko",
+    "glicko-1",
     "glicko-2",
     "glicko2",
     "rating",

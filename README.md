@@ -4,6 +4,8 @@ A dependency-free Glicko-2 rating system library for matchmaking, player ranking
 
 Use JavaScript with TypeScript declarations, Python, PHP, Go, Rust, Java, Ruby, C, C#, Swift, Kotlin, Dart, or Lua. Each implementation is checked against [Mark Glickman's worked example](https://www.glicko.net/glicko/glicko2.pdf) and the same 51 test cases.
 
+The JavaScript package also includes the original Glicko system. [Glicko-1 in JavaScript](#glicko-1-in-javascript)
+
 [Install and run an example](#use-it) · [Reproduce the JavaScript and Python benchmark](docs/benchmark.md) · [Explore racing benchmarks in RaceRank Lab](https://madlab.github.io/RaceRank-Lab/)
 
 ## Use it
@@ -12,7 +14,7 @@ Every language has the same three pieces: a **player** (rating, RD, volatility),
 
 | Language | Install | Or copy |
 |---|---|---|
-| JavaScript, TypeScript | `npm install github:MadLab/glicko2#v0.1.0` | [`js/glicko2.js`](js/glicko2.js) and its types, [`js/glicko2.d.ts`](js/glicko2.d.ts) |
+| JavaScript, TypeScript | `npm install --save-exact github:MadLab/glicko2#v0.2.0` | [`js/glicko2.js`](js/glicko2.js) and its types, [`js/glicko2.d.ts`](js/glicko2.d.ts) |
 | Python | `pip install "git+https://github.com/MadLab/glicko2@v0.1.0#subdirectory=python"` | [`python/glicko2.py`](python/glicko2.py) |
 | PHP | `composer config repositories.glicko2 vcs https://github.com/MadLab/glicko2`<br>`composer require madlab/glicko2:dev-main` | [`php/src/Glicko2.php`](php/src/Glicko2.php) |
 | Go | `go get github.com/MadLab/glicko2/go` | [`go/glicko2.go`](go/glicko2.go) |
@@ -350,6 +352,23 @@ Leading now: [Robert Gentel](https://racerankcr.com/pilotos/robert-gentel), [Jos
 **[RaceRank](https://github.com/MadLab/RaceRank)** turns race results into rankings, championships, title forecasts and season awards, with every rule a setting. Open source, built on this library. **[Try it in your browser →](https://madlab.github.io/RaceRank/)**
 
 RaceRank Lab compares RaceRank's Glicko-2 model with Elo and OpenSkill on the same races and shows how their predictions hold up. [Read the model comparison](https://github.com/MadLab/RaceRank-Lab/blob/main/reports/01-model-comparison.md)
+
+## Glicko-1 in JavaScript
+
+Version 0.2.0 of the JavaScript package exports the original Glicko model through `@madlab/glicko2/glicko1`. Each player has a rating and a rating deviation.
+
+```js
+import { Player, rate, expectedScore } from "@madlab/glicko2/glicko1";
+
+const player = new Player(1500, 200);
+const opponent = new Player(1400, 30);
+const chance = expectedScore(player, opponent);
+const updated = rate(player, [{opponent, score: 1}]);
+```
+
+Apply `idle(player, {c, periods})` to account for elapsed periods before calling `rate`. Choose `c` for the length of your rating period and the growth in uncertainty you want across that period. Supply each opponent's deviation as of the start of the period too.
+
+Each game can supply a nonnegative `weight`. The default of 1 gives the published update. Fractional weights let a race contribute partially to the update. [Glickman’s original Glicko specification](https://www.glicko.net/glicko/glicko.pdf)
 
 ## Licence
 

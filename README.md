@@ -4,7 +4,7 @@ A dependency-free Glicko-2 rating system library for matchmaking, player ranking
 
 Use JavaScript with TypeScript declarations, Python, PHP, Go, Rust, Java, Ruby, C, C#, Swift, Kotlin, Dart, or Lua. Each implementation is checked against [Mark Glickman's worked example](https://www.glicko.net/glicko/glicko2.pdf) and the same 51 test cases.
 
-[Install and run an example](#use-it) · [Reproduce the JavaScript and Python benchmark](docs/benchmark.md) · [See Glicko-2 in a live racing leaderboard](https://racerankcr.com/)
+[Install and run an example](#use-it) · [Reproduce the JavaScript and Python benchmark](docs/benchmark.md) · [Explore racing benchmarks in RaceRank Lab](https://madlab.github.io/RaceRank-Lab/)
 
 ## Use it
 
@@ -348,6 +348,8 @@ Leading now: [Robert Gentel](https://racerankcr.com/pilotos/robert-gentel), [Jos
 ## 🧮 Want the racing maths without the site? [RaceRank](https://github.com/MadLab/RaceRank)
 
 **[RaceRank](https://github.com/MadLab/RaceRank)** turns race results into rankings, championships, title forecasts and season awards, with every rule a setting. Open source, built on this library. **[Try it in your browser →](https://madlab.github.io/RaceRank/)**
+
+RaceRank Lab compares RaceRank's Glicko-2 model with Elo and OpenSkill on the same races and shows how their predictions hold up. [Read the model comparison](https://github.com/MadLab/RaceRank-Lab/blob/main/reports/01-model-comparison.md)
 
 ## Licence
 

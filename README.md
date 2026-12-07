@@ -4,7 +4,7 @@ A dependency-free Glicko-2 rating system library for matchmaking, player ranking
 
 Use JavaScript with TypeScript declarations, Python, PHP, Go, Rust, Java, Ruby, C, C#, Swift, Kotlin, Dart, or Lua. Each implementation is checked against [Mark Glickman's worked example](https://www.glicko.net/glicko/glicko2.pdf) and the same 51 test cases.
 
-The JavaScript package also includes the original Glicko system. [Glicko-1 in JavaScript](#glicko-1-in-javascript)
+**Glicko-1 is available for JavaScript and TypeScript** starting in v0.2.0. Import it from `@madlab/glicko2/glicko1`. [Glicko-1 installation and example](#glicko-1-in-javascript)
 
 [Install and run an example](#use-it) · [Reproduce the JavaScript and Python benchmark](docs/benchmark.md) · [Explore racing benchmarks in RaceRank Lab](https://madlab.github.io/RaceRank-Lab/)
 

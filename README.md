@@ -318,7 +318,7 @@ Paste your results, link your spreadsheet or import from your timing system, and
 - ⚔️ head-to-head rivalries: who beats whom, and the odds next time
 - 📲 images to share on WhatsApp, Instagram and Facebook after every race
 
-RC cars, karting, car racing, drones, sim racing, running, cycling, rowing: any sport where people race. **Free at yourclub.racingrank.com**, or on your club's own domain.
+RC cars, karting, car racing, drones, sim racing, running, cycling, rowing: any sport where people race. **At yourclub.racingrank.com**, or on your club's own domain. Try it free for 30 days.
 
 ## 👉 [**Get your club's site at racingrank.com**](https://racingrank.com)
 

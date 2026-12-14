@@ -6,11 +6,13 @@ Use JavaScript with TypeScript declarations, Python, PHP, Go, Rust, Java, Ruby, 
 
 **Glicko-1 is available for JavaScript and TypeScript** starting in v0.2.0. Import it from `@madlab/glicko2/glicko1`. [Glicko-1 installation and example](#glicko-1-in-javascript)
 
-[Install and run an example](#use-it) · [Reproduce the JavaScript and Python benchmark](docs/benchmark.md) · [Explore racing benchmarks in RaceRank Lab](https://madlab.github.io/RaceRank-Lab/)
+[Install and run an example](#use-it) · [Reproduce the JavaScript and Python benchmark](docs/benchmark.md) · [How ratings work](#glicko-2-in-plain-words)
 
 ## Use it
 
-Every language has the same three pieces: a **player** (rating, RD, volatility), **rate** (one rating period: a player and their games in, a new player out) and **expected score** (the chance of beating someone). Install it straight from this repository, or copy the one file into your project.
+A **player** has a rating, a rating deviation (RD) and a volatility. Pass the player and all their games for one rating period to **rate** to get an updated player. Use **expected score** to estimate the player's score against one opponent.
+
+Use each opponent's ratings from the start of the period. For example, if two players meet twice in a week and you update weekly, include both games in one call using the same starting ratings.
 
 | Language | Install | Or copy |
 |---|---|---|
@@ -305,54 +307,6 @@ swift run Glicko2Test tests/cases.txt
 
 The charts are drawn from the JavaScript version: `node tools/make_charts.mjs`.
 
-## 🏁 Run a racing club? Get it its own rankings site: [RacingRank](https://racingrank.com)
-
-### This library is the rating engine behind **[RacingRank](https://racingrank.com)**: rankings, championships, title races and season awards for your club, on a site of its own, with no code.
-
-Paste your results, link your spreadsheet or import from your timing system, and RacingRank builds your club a full site:
-
-- 🏆 a ranking for every class, updated after every race
-- 📈 championship standings with each racer's chances of the title
-- 🥇 season awards: champion, rookie of the year, most improved
-- 👤 a page for every racer, with their history, best results and rivals
-- ⚔️ head-to-head rivalries: who beats whom, and the odds next time
-- 📲 images to share on WhatsApp, Instagram and Facebook after every race
-
-RC cars, karting, car racing, drones, sim racing, running, cycling, rowing: any sport where people race. **At yourclub.racingrank.com**, or on your club's own domain. Try it free for 30 days.
-
-## 👉 [**Get your club's site at racingrank.com**](https://racingrank.com)
-
----
-
-## 📸 See it running: [RaceRank CR](https://racerankcr.com)
-
-**[RaceRank CR](https://racerankcr.com)** ranks every RC car, sim racing and FPV drone racer in Costa Rica, with races back to 2005, using Glicko-2. *(The screenshots are translated from Spanish.)*
-
-### [Top RC car racers →](https://racerankcr.com/automodelismo/rankings)
-[![The overall RC car ranking on RaceRank CR: Alberto Zumbado, Gilberth Jimenez and Manfred Hauri lead](docs/img/overall-automodelismo.png)](https://racerankcr.com/automodelismo/rankings)
-Leading now: [Alberto Zumbado](https://racerankcr.com/pilotos/alberto-zumbado), [Gilberth Jimenez](https://racerankcr.com/pilotos/gilberth-jimenez) and [Manfred Hauri](https://racerankcr.com/pilotos/manfred-hauri).
-
-### [Top sim racers →](https://racerankcr.com/simracing/rankings)
-[![The overall sim racing ranking on RaceRank CR: Francesco Biasiotto López, Manrique Valverde and Andrés Murillo Song lead](docs/img/overall-simracing.png)](https://racerankcr.com/simracing/rankings)
-Leading now: [Francesco Biasiotto López](https://racerankcr.com/pilotos/francesco-biasiotto-lopez), [Manrique Valverde](https://racerankcr.com/pilotos/manrique-valverde) and [Andrés Murillo Song](https://racerankcr.com/pilotos/andres-murillo-song).
-
-### [Top FPV drone racers →](https://racerankcr.com/fpv-racing/rankings)
-[![The overall FPV drone ranking on RaceRank CR: Robert Gentel, Jose Quiñonez and Daniel Barrientos lead](docs/img/overall-fpv-racing.png)](https://racerankcr.com/fpv-racing/rankings)
-Leading now: [Robert Gentel](https://racerankcr.com/pilotos/robert-gentel), [Jose Quiñonez](https://racerankcr.com/pilotos/jose-quinonez) and [Daniel Barrientos](https://racerankcr.com/pilotos/daniel-barrientos).
-
-### Head-to-head rivalries, with the odds next time
-<p align="center"><img src="docs/img/rivalry.svg" alt="A mockup of a rivalry page with made-up racers: 19 times ahead against 17, and a 61 % to 39 % chance if they raced today" width="760"></p>
-
-### [**Visit RaceRank CR →**](https://racerankcr.com)
-
----
-
-## 🧮 Want the racing maths without the site? [RaceRank](https://github.com/MadLab/RaceRank)
-
-**[RaceRank](https://github.com/MadLab/RaceRank)** turns race results into rankings, championships, title forecasts and season awards, with every rule a setting. Open source, built on this library. **[Try it in your browser →](https://madlab.github.io/RaceRank/)**
-
-RaceRank Lab compares RaceRank's Glicko-2 model with Elo and OpenSkill on the same races and shows how their predictions hold up. [Read the model comparison](https://github.com/MadLab/RaceRank-Lab/blob/main/reports/01-model-comparison.md)
-
 ## Glicko-1 in JavaScript
 
 Version 0.2.0 of the JavaScript package exports the original Glicko model through `@madlab/glicko2/glicko1`. Each player has a rating and a rating deviation.
@@ -369,6 +323,11 @@ const updated = rate(player, [{opponent, score: 1}]);
 Apply `idle(player, {c, periods})` to account for elapsed periods before calling `rate`. Choose `c` for the length of your rating period and the growth in uncertainty you want across that period. Supply each opponent's deviation as of the start of the period too.
 
 Each game can supply a nonnegative `weight`. The default of 1 gives the published update. Fractional weights let a race contribute partially to the update. [Glickman’s original Glicko specification](https://www.glicko.net/glicko/glicko.pdf)
+
+## Related projects
+
+- [RaceRank](https://github.com/MadLab/RaceRank) applies Glicko-2 to races with multiple competitors.
+- [RaceRank Lab](https://madlab.github.io/RaceRank-Lab/) compares how well rating models predict results on the same race data.
 
 ## Licence
 

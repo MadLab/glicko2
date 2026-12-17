@@ -26,3 +26,9 @@ print(after)  # Player(rating=1464.05, rd=151.52, volatility=0.059996)
 See [examples in other languages](https://github.com/MadLab/glicko2#use-it), the
 [benchmark](https://github.com/MadLab/glicko2/blob/main/docs/benchmark.md), and
 [Glickman's worked example](https://www.glicko.net/glicko/glicko2.pdf).
+
+---
+
+**Related projects** · [RaceRank](https://github.com/MadLab/RaceRank) · [RaceRank Lab](https://madlab.github.io/RaceRank-Lab/)
+
+Python implementation by [Robert Gentel](https://madlab.com/is/robertgentel) with support from [MadLab](https://madlab.com).

@@ -6,17 +6,17 @@ Use JavaScript with TypeScript declarations, Python, PHP, Go, Rust, Java, Ruby, 
 
 **Glicko-1 is available for JavaScript and TypeScript** starting in v0.2.0. Import it from `@madlab/glicko2/glicko1`. [Glicko-1 installation and example](#glicko-1-in-javascript)
 
-[Install and run an example](#use-it) · [Reproduce the JavaScript and Python benchmark](docs/benchmark.md) · [How ratings work](#glicko-2-in-plain-words)
+[Install and run an example](#use-it) · [Reproduce the JavaScript and Python benchmark](docs/benchmark.md) · [How ratings work](#glicko-2-in-plain-words) · [Changelog](https://github.com/MadLab/glicko2/blob/main/CHANGELOG.md)
 
 ## Use it
 
 A **player** has a rating, a rating deviation (RD) and a volatility. Pass the player and all their games for one rating period to **rate** to get an updated player. Use **expected score** to estimate the player's score against one opponent.
 
-Use each opponent's ratings from the start of the period. For example, if two players meet twice in a week and you update weekly, include both games in one call using the same starting ratings.
+Use each player's ratings from the start of the period. If two players meet twice in a week and you update weekly, include both games in one call. Apply everyone’s new ratings together. In Glicko-2, pass an empty game list for a player who sat out the period so their uncertainty increases.
 
 | Language | Install | Or copy |
 |---|---|---|
-| JavaScript, TypeScript | `npm install --save-exact github:MadLab/glicko2#v0.2.0` | [`js/glicko2.js`](js/glicko2.js) and its types, [`js/glicko2.d.ts`](js/glicko2.d.ts) |
+| JavaScript, TypeScript | `npm install @madlab/glicko2` | [`js/glicko2.js`](js/glicko2.js) and its types, [`js/glicko2.d.ts`](js/glicko2.d.ts) |
 | Python | `pip install "git+https://github.com/MadLab/glicko2@v0.1.0#subdirectory=python"` | [`python/glicko2.py`](python/glicko2.py) |
 | PHP | `composer config repositories.glicko2 vcs https://github.com/MadLab/glicko2`<br>`composer require madlab/glicko2:dev-main` | [`php/src/Glicko2.php`](php/src/Glicko2.php) |
 | Go | `go get github.com/MadLab/glicko2/go` | [`go/glicko2.go`](go/glicko2.go) |
@@ -328,11 +328,12 @@ Each game can supply a nonnegative `weight`. The default of 1 gives the publishe
 
 - [RaceRank](https://github.com/MadLab/RaceRank) applies Glicko-2 to races with multiple competitors.
 - [RaceRank Lab](https://madlab.github.io/RaceRank-Lab/) compares how well rating models predict results on the same race data.
+- [Multiplayer Elo](https://github.com/MadLab/Multiplayer-Elo) updates a whole finishing order with one rating per competitor.
 
 ## Licence
 
-Apache 2.0. See [`LICENSE`](LICENSE). Glicko-2 was created by [Mark Glickman](http://www.glicko.net/glicko.html), who placed the method in the public domain.
+Apache 2.0. See [`LICENSE`](LICENSE). [Mark Glickman](https://www.glicko.net/glicko.html) created Glicko and Glicko-2 and placed the methods in the public domain.
 
 ---
 
-Made by [Robert Gentel](https://github.com/robertgentel) at [MadLab](https://madlab.com).
+Implementations by [Robert Gentel](https://madlab.com/is/robertgentel) with support from [MadLab](https://madlab.com).

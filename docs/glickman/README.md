@@ -23,3 +23,9 @@ f2c1927416259e2fe469828d424e2bb7f23c2b05a97e5d3f413919b65dec29f4  glicko.html
 ce0c0336f0d489f3993741c57d2da56af1a8b28d43cdd8b505502c67fd486874  default.css
 6a976ac0a97b4b9fa98884c5dc6c79f6b1eb699b3decf2ba61eb8e54f40dd466  glicko.jpg
 ```
+
+---
+
+**Related projects** · [RaceRank](https://github.com/MadLab/RaceRank) · [RaceRank Lab](https://madlab.github.io/RaceRank-Lab/)
+
+[Library implementations](../../README.md) by [Robert Gentel](https://madlab.com/is/robertgentel) with support from [MadLab](https://madlab.com).

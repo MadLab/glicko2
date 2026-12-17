@@ -35,7 +35,7 @@
     "elo",
     "matchmaking"
   ],
-  "homepage": "https://racingrank.com/glicko2",
+  "homepage": "https://github.com/MadLab/glicko2#readme",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/MadLab/glicko2.git"
